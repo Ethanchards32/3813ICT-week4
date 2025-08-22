@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { AuthService, User } from '../services/auth';
 
 @Component({
   selector: 'app-profile',
@@ -8,15 +8,20 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./profile.css']
 })
 export class Profile implements OnInit {
+  user: User | null = null;
 
-  name = '';
-  paramsub: any;
-  constructor(private route: ActivatedRoute) {}
+  constructor(
+    private auth: AuthService
+  ) {}
 
   ngOnInit() {
-  this.paramsub = this.route.paramMap.subscribe(params => {
-      this.name = params.get('name') ?? '';
-  });
-}
-}
+    this.user = this.auth.getCurrentUser();
+  }
 
+  save() {
+ if (this.user) {
+      this.auth.setCurrentUser(this.user);
+      alert('saved');
+    }
+  }
+}

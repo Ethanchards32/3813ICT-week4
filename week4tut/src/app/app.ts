@@ -1,5 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from './services/auth';
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
@@ -9,12 +11,18 @@ import { Router } from '@angular/router';
 export class App {
    title = 'week4tut';
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private auth: AuthService) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+        console.log("init");
+  }
 
   navbyurl(id: number) {
     this.router.navigateByUrl('/login/' + id);
+  }
+  logout() {
+    this.auth.logout();
+    this.router.navigate(['/login']);
   }
 
   navby(id: number) {
